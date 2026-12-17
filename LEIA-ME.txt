@@ -1,0 +1,62 @@
+AÇAÍ PRIME – cardápio com pedido e confirmação no WhatsApp
+
+1) Instale o Node.js (nodejs.org, versão LTS).
+2) Abra o terminal nesta pasta e rode:  npm install
+3) Copie o arquivo .env.example e renomeie a cópia para .env
+   - Coloque o nome da loja e o SEU WhatsApp em LOJA_WHATSAPP (ex: 5514999999999)
+4) Rode:  npm start   e abra http://localhost:3000
+
+Começa em modo "teste": a mensagem aparece no terminal em vez de ir pro WhatsApp.
+
+PRA MANDAR DE VERDADE NO WHATSAPP
+- Jeito mais fácil: Z-API (z-api.io). Cria a instância, lê o QR Code com o WhatsApp da loja
+  e cola ZAPI_INSTANCIA, ZAPI_TOKEN e ZAPI_CLIENT_TOKEN no .env. Troque WHATSAPP_PROVEDOR=zapi
+  Dica: use um número só da loja (chip separado), não o seu pessoal.
+
+PAINEL DO DONO (separado do site): abra /painel (ex: https://seusite.com/painel), entre com a ADMIN_SENHA do .env e toque em ACEITAR no pedido novo
+(só então o cliente recebe a confirmação no WhatsApp) e depois no status (Pronto, Saiu p/ entrega, Entregue).
+O painel também tem: Resumo (ganhos do dia, semana e mês), botão Abrir/Fechar loja e Recusar pedido. O cliente vê o ursinho andando na tela de acompanhamento
+e recebe um aviso no WhatsApp a cada mudança.
+
+CARDÁPIO PELO PAINEL: na aba Cardápio do /painel você troca foto, nome, descrição e preço,
+adiciona ou apaga produtos, esconde um esgotado, muda sabores e a taxa de entrega. Salvou, já aparece no site.
+IMPORTANTE: na hospedagem, crie um disco/volume (Render: Disk; Railway: Volume) e ponha o caminho
+dele em DATA_DIR (ex: /data). Sem isso, pedidos, fotos e mudanças somem quando o servidor reinicia.
+
+WHATSAPP GRÁTIS (seu número): deixe WHATSAPP_PROVEDOR=proprio. Abra o painel, e no celular da loja vá em
+WhatsApp > Aparelhos conectados > Conectar aparelho e leia o QR Code. Pronto: cada pedido sai do seu número.
+O celular pode ficar desligado depois. É uma conexão não oficial (igual WhatsApp Web): use um número da loja,
+mande só mensagens de pedido e evite disparo em massa, pra não arriscar bloqueio.
+O servidor precisa ficar ligado 24h (Render/Railway pago, ~US$5-7/mês, ou um PC/notebook ligado).
+
+PIX: coloque sua chave aleatória em PIX_CHAVE (e PIX_NOME / PIX_CIDADE). O QR Code já sai com o valor do pedido.
+SITE_URL: o endereço do site no ar, pro link de acompanhamento funcionar.
+
+EDITAR CARDÁPIO: mude menu.json (produtos, preços, sabores e taxa de entrega).
+PEDIDOS: ficam salvos em pedidos.json.
+
+COLOCAR NA INTERNET: suba a pasta no Render.com ou Railway.app (comando de start: npm start)
+e configure as mesmas variáveis do .env no painel deles.
+
+HOSPEDAGEM SEM PERDER DADOS
+- Render: o arquivo render.yaml já cria o disco em /data e define DATA_DIR. Suba o projeto no GitHub, em Render > New > Blueprint,
+  e preencha ADMIN_SENHA, LOJA_WHATSAPP, PIX_CHAVE e SITE_URL. O disco exige plano pago.
+- Railway: crie um Volume montado em /data e coloque DATA_DIR=/data nas variáveis.
+- Se o painel mostrar o aviso vermelho "Armazenamento temporário", falta o DATA_DIR.
+- No painel, aba Resumo, o botão "Baixar backup" salva seus pedidos e cardápio. Faça de vez em quando.
+
+REDUZIR RISCO DE BLOQUEIO DO WHATSAPP
+- Use chip só da loja, mande apenas as mensagens de pedido (o sistema já espaça os envios e tenta de novo se cair).
+- Se uma mensagem falhar, o botão "💬 WhatsApp" em cada pedido do painel abre a conversa já escrita pra você mandar na mão.
+- Risco zero só com a API oficial da Meta (WhatsApp Cloud API), que exige conta Business e mensagens-modelo aprovadas.
+
+IMPORTANTE ANTES DE SUBIR NO GITHUB
+- O arquivo .gitignore já impede de enviar o .env (senhas), a sessão do WhatsApp e os pedidos. Não apague.
+- LOJA_CONTATO é o WhatsApp público da loja (botão "Falar com a loja"). LOJA_WHATSAPP é o número que recebe o aviso de pedido.
+
+CARDÁPIO (como está montado)
+- Cada produto tem: nome, descrição, preço, foto, GRUPO (aparece como aba no site) e a lista de SABORES dele.
+- Produto com lista de sabores = o cliente escolhe 1 (ex: Tradicionais R$ 23, Com Nutella R$ 27).
+- Produto com a lista vazia = já vem pronto (ex: Prime 1 e Prime 2). A descrição com "+" vira a lista "O que vem".
+- Tudo isso se muda no painel, aba Cardápio (nome, preço, foto, grupo, sabores, ordem ↑ ↓). Se o site já está no ar com disco,
+  o cardápio salvo lá não é trocado por este arquivo: edite pelo painel.

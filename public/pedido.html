@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acompanhe seu pedido – Açaí Prime</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12061f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍇%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.status{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;margin:4px 0 2px}
+.est{color:var(--mut);font-size:14px}
+.pista{position:relative;height:150px;margin:18px 6px 4px}
+.estrada{position:absolute;left:30px;right:30px;bottom:34px;height:6px;border-radius:9px;background:#3a1f57}
+.feito{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--ouro),var(--ouro2));transition:width 1.6s ease}
+.ponto{position:absolute;bottom:28px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#3a1f57;border:3px solid var(--bg);transition:background .6s}
+.ponto.ok{background:var(--ouro)}
+.rot{position:absolute;bottom:0;width:70px;margin-left:-35px;text-align:center;font-size:10.5px;color:var(--mut);line-height:1.15}
+.rot.ok{color:var(--txt);font-weight:700}
+.ursoP{position:absolute;bottom:40px;width:84px;margin-left:-42px;transition:left 1.6s ease;filter:drop-shadow(0 6px 12px #0009)}
+.ursoP.andando{animation:anda .4s ease-in-out 4}
+@keyframes anda{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-6px)}}
+.ursoP.parado{animation:bob 2.8s ease-in-out infinite}
+.qr{display:block;width:220px;height:220px;margin:6px auto 10px;background:#fff;border-radius:14px;padding:8px}
+.copia{display:flex;gap:8px}.copia input{font-size:12px}
+.mini{font-size:12px;color:var(--mut);margin-top:6px}
+.res .item{border-bottom:1px solid var(--line)}
+.valor{font-family:var(--disp);font-size:36px;font-weight:800;margin:2px 0 8px}
+.passos2{margin:16px 0;padding-left:20px;color:var(--mut);line-height:1.75;font-size:14px}.passos2 b{color:var(--txt)}
+.grande{width:100%;padding:17px;font-size:16px;margin:4px 0 10px}
+.verpix{background:none;color:var(--ouro2);padding:6px 0 0;font-size:14px}
+.card .kick+h2{margin-top:14px}
+</style></head><body>
+<div class="top"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">Açaí <b>Prime</b></a><div class="tag" id="num">Pedido</div></div>
+<main>
+  <div id="pagar" style="display:none">
+    <div class="card">
+      <div class="kick">Passo final</div>
+      <h2>Pague com Pix</h2>
+      <div class="valor" id="pixValor"></div>
+      <img class="qr" id="qr" alt="QR Code Pix">
+      <label>Pix copia e cola</label>
+      <div class="copia"><input id="codigo" readonly><button class="add" onclick="copiar('codigo',this)">Copiar</button></div>
+      <ol class="passos2"><li>Abra o app do seu banco e escolha <b>Pix</b></li><li>Escaneie o QR Code ou use o <b>copia e cola</b></li><li>Confirme o valor e pague</li></ol>
+      <button class="add grande" id="jaPaguei" onclick="jaPaguei()">✅ Já fiz o pagamento</button>
+      <div class="erro" id="pagErro"></div>
+      <div class="mini">Ao tocar no botão, a loja é avisada, confere o pagamento e aceita o pedido. Aí é só acompanhar com o ursinho.</div>
+    </div>
+  </div>
+  <div id="acomp">
+  <div class="card">
+    <div class="kick">Acompanhe seu pedido</div>
+    <div class="status" id="status">Carregando…</div>
+    <div class="est" id="est"></div>
+    <button class="verpix" id="verPix" style="display:none" onclick="forcarPix=true;tick()">💠 Ver o QR Code do Pix de novo</button>
+    <div class="pista" id="pista"><div class="estrada"><div class="feito" id="feito"></div></div>
+      <img src="img/urso.png" class="ursoP parado" id="urso" alt="" style="left:30px"></div>
+  </div>
+  <div class="card" id="infoPg" style="display:none"></div>
+  <div class="card res"><h2>Resumo</h2><div id="itens"></div>
+    <div class="tot"><span>Entrega</span><span id="ent"></span></div>
+    <div class="tot big"><span>Total</span><span id="tot"></span></div>
+    <div class="mini" id="end"></div></div>
+  </div>
+  <a class="contato" id="contato" style="display:none" target="_blank" rel="noopener">💬 Falar com a loja</a>
+</main>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+const real = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+const token = new URLSearchParams(location.search).get('id');
+let ultimo = -1, montado = false, forcarPix = false;
+async function jaPaguei() {
+  if (forcarPix) { forcarPix = false; return tick(); }
+  const b = $('jaPaguei'); b.disabled = true; b.textContent = 'Avisando a loja…'; $('pagErro').textContent = '';
+  try { const r = await fetch('/api/pedido/' + token + '/pago', { method: 'POST' }); if (!r.ok) throw new Error((await r.json()).erro || 'erro'); await carregar(); }
+  catch (e) { b.disabled = false; b.textContent = '✅ Já fiz o pagamento'; $('pagErro').textContent = 'Não consegui avisar a loja agora. Tente de novo.'; }
+}
+function montar(etapas) {
+  const p = $('pista');
+  etapas.forEach((e, i) => {
+    const x = `calc(30px + (100% - 60px) * ${i / (etapas.length - 1)})`;
+    p.insertAdjacentHTML('beforeend', `<div class="ponto" id="pt${i}" style="left:${x}"></div><div class="rot" id="rt${i}" style="left:${x}">${e}</div>`);
+  });
+  montado = true;
+}
+function copiar(id, b) {
+  const el = $(id), ok = () => { b.textContent = 'Copiado!'; setTimeout(() => b.textContent = 'Copiar', 1500); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(el.value).then(ok, () => {});
+  else { el.select(); try { document.execCommand('copy'); ok(); } catch (e) {} }
+}
+async function carregar() {
+  const r = await fetch('/api/pedido/' + token);
+  if (!r.ok) { $('status').textContent = 'Pedido não encontrado'; return; }
+  const p = await r.json();
+  if (!montado) montar(p.etapas);
+  $('num').textContent = 'Pedido ' + p.numero;
+  if (p.contato) { const a = $('contato'); a.href = 'https://wa.me/' + p.contato + '?text=' + encodeURIComponent('Olá! Sobre o meu pedido ' + p.numero); a.style.display = 'block'; }
+  const precisaPagar = p.pagamento === 'Pix' && !p.pagoInformado && p.status === 0 && !p.cancelado, verPix = precisaPagar || (forcarPix && p.pagamento === 'Pix');
+  $('pagar').style.display = verPix ? 'block' : 'none'; $('acomp').style.display = verPix ? 'none' : 'block';
+  $('jaPaguei').textContent = forcarPix && !precisaPagar ? '← Voltar ao acompanhamento' : '✅ Já fiz o pagamento'; $('jaPaguei').disabled = false;
+  $('verPix').style.display = p.pagamento === 'Pix' && p.pagoInformado && p.status === 0 && !p.cancelado ? 'block' : 'none';
+  $('status').textContent = p.cancelado ? 'Pedido não aceito' : p.etapas[p.status];
+  $('est').textContent = p.cancelado ? (p.motivo || 'A loja não pôde atender este pedido.') : p.status === 0 ? (p.pagamento === 'Pix' && p.pagoInformado ? 'Pagamento informado! A loja está conferindo e já aceita seu pedido.' : 'Aguardando a loja aceitar. Quando aceitar, você recebe a confirmação no WhatsApp.') : p.status >= 4 ? 'Obrigado por pedir no Açaí Prime 💜' : 'Estimativa: ' + p.estimativa;
+  const pct = p.status / (p.etapas.length - 1);
+  $('feito').style.width = (pct * 100) + '%';
+  p.etapas.forEach((_, i) => { $('pt' + i).classList.toggle('ok', i <= p.status); $('rt' + i).classList.toggle('ok', i <= p.status); });
+  const u = $('urso');
+  if (p.status !== ultimo) {
+    u.style.left = `calc(30px + (100% - 60px) * ${pct})`;
+    if (ultimo >= 0) { u.className = 'ursoP andando'; setTimeout(() => u.className = 'ursoP parado', 1650); }
+    ultimo = p.status;
+  }
+  if (p.pagamento === 'Pix') { $('qr').src = p.pixQr; $('codigo').value = p.pixCodigo; $('pixValor').textContent = real(p.total); }
+  const info = $('infoPg');
+  if (p.pagamento === 'Dinheiro') { info.style.display = 'block'; info.innerHTML = p.troco ? `💵 Pagamento em dinheiro. Troco pra ${real(p.troco)}: o motoboy leva <b>${real(p.troco - p.total)}</b>.` : '💵 Pagamento em dinheiro, sem troco.'; }
+  else if (p.pagamento === 'Cartão') { info.style.display = 'block'; info.innerHTML = '💳 O motoboy leva a <b>maquininha</b>.'; }
+  $('itens').innerHTML = p.itens.map(i => `<div class="item"><span>${i.qtd}x ${esc(i.nome)}<br><small>${esc(i.sabor)}</small></span><span>${real(i.total)}</span></div>`).join('');
+  $('ent').textContent = real(p.entrega); $('tot').textContent = real(p.total);
+  $('end').textContent = p.retirada ? 'Retirada no local' : `${p.endereco} – ${p.bairro}${p.complemento ? ' (' + p.complemento + ')' : ''}`;
+}
+const tick = () => carregar().catch(() => {}); tick(); setInterval(tick, 5000);
+</script>
+</body></html>

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Açaí Prime – Açaí na garrafa</title>
+<meta name="description" content="Açaí na garrafa, gelado e cremoso. Escolha o sabor, peça pelo site e acompanhe o pedido em tempo real.">
+<meta name="theme-color" content="#12061f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍇%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/img/urso.png">
+<meta property="og:type" content="website"><meta property="og:title" content="Açaí Prime – Açaí na garrafa"><meta property="og:description" content="Peça pelo site e acompanhe seu açaí em tempo real.">
+<meta property="og:image" content="__BASE__/img/hero.jpg"><meta property="og:url" content="__BASE__/"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top"><div class="logo">Açaí <b>Prime</b></div><div class="tag">Delivery</div></div>
+<section class="hero" id="hero"><div class="in"><div class="kick">❄ Batido na hora</div>
+<h1>Açaí gelado,<br>direto da garrafa.</h1>
+<p>Batido na hora e engarrafado pra ir com você. Peça aqui e a loja confirma no seu WhatsApp.</p>
+<div class="selos"><span>Cremoso de verdade</span><span>Sem conservante</span><span>Entrega rápida</span></div><button class="add cta" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Fazer meu pedido 🍇</button></div></section>
+
+<main>
+  <div class="passos"><div><i>1</i><b>Escolha</b>seu açaí e o sabor</div><div><i>2</i><b>Peça</b>Pix, dinheiro ou cartão</div><div><i>3</i><b>Acompanhe</b>pelo WhatsApp e pelo site</div></div>
+  <section id="cardapio"></section>
+
+  <section id="checkout">
+    <button class="voltar" onclick="voltar()">← Voltar ao cardápio</button>
+    <div class="card"><h2>Seu pedido</h2><div id="itens"></div>
+      <div class="tot"><span>Subtotal</span><span id="sub"></span></div>
+      <div class="tot"><span>Entrega</span><span id="ent"></span></div>
+      <div class="tot big"><span>Total</span><span id="tot"></span></div>
+    </div>
+    <div class="card"><h2>Seus dados</h2>
+      <label for="nome">Nome</label><input id="nome" autocomplete="name">
+      <label for="telefone">WhatsApp (com DDD) – a confirmação chega aqui</label><input id="telefone" autocomplete="tel" inputmode="tel" placeholder="(14) 99999-9999">
+      <label>Como quer receber?</label>
+      <div class="op"><label><input type="radio" name="modo" value="entrega" checked onchange="render()">🛵 Entrega</label>
+        <label><input type="radio" name="modo" value="retirada" onchange="render()">🛍️ Retirar na loja</label></div>
+      <div id="endBox"><div class="rowEnd"><div><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" placeholder="Nome da rua"></div><div><label for="numero">Número</label><input id="numero" inputmode="numeric" autocomplete="off" placeholder="Nº" maxlength="10"></div></div>
+        <label for="bairro">Bairro</label><input id="bairro">
+        <label for="complemento">Complemento (opcional)</label><input id="complemento" placeholder="Casa 5, perto da praça"></div>
+      <label>Pagamento</label>
+      <div class="op pg"><label><input type="radio" name="pg" value="Pix" checked onchange="pg()">⚡ Pix</label>
+        <label><input type="radio" name="pg" value="Dinheiro" onchange="pg()">💵 Dinheiro</label>
+        <label><input type="radio" name="pg" value="Cartão" onchange="pg()">💳 Cartão</label></div>
+      <div class="pginfo" id="pgPix">⚡ Ao finalizar, você vê o <b>QR Code</b> e o <b>copia e cola</b> pra pagar. Depois do pagamento, o pedido segue pro acompanhamento.</div>
+      <div class="pginfo" id="pgDin" style="display:none"><label for="troco" style="margin-top:0">Troco pra quanto? (deixe vazio se não precisar)</label>
+        <input id="troco" inputmode="decimal" placeholder="Ex: 50" oninput="pg()"><div id="trocoCalc" class="calc"></div></div>
+      <div class="pginfo" id="pgCar" style="display:none">💳 O motoboy leva a <b>maquininha</b>. Aceitamos débito e crédito.</div>
+      <label for="obs">Observação (opcional)</label><input id="obs" maxlength="300" placeholder="Ex: bem gelado">
+      <div class="erro" id="erro"></div>
+    </div>
+  </section>
+
+  <section id="ok"><div class="big">💜</div><h2>Pedido <span id="num"></span> recebido!</h2>
+    <p id="okMsg">Mandamos a confirmação no seu WhatsApp.</p>
+    <button class="add" onclick="location.reload()">Fazer outro pedido</button></section>
+</main>
+
+<img src="img/urso.png" class="urso" id="urso" alt=""><div class="balao" id="balao">Bora um açaí? 💜</div>
+<div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)fechar()"><div class="sheet" role="dialog" aria-modal="true">
+  <button class="x" onclick="fechar()" aria-label="Fechar">✕</button><div class="sh-body" id="shBody"></div>
+  <div class="sh-foot"><div class="stepper"><button onclick="mq(-1)" aria-label="Menos">−</button><b id="shQ">1</b><button onclick="mq(1)" aria-label="Mais">+</button></div><button class="add" id="shAdd" disabled onclick="addSheet()">Escolha um sabor</button></div>
+</div></div>
+<div class="bar" id="bar"><button id="btn" disabled onclick="acao()">Carrinho vazio</button></div>
+
+<script src="/ui.js"></script>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let MENU, carrinho = [], tela = 'cardapio';
+const real = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const $ = id => document.getElementById(id);
+try { const c = JSON.parse(localStorage.getItem('acai_cli') || '{}'); for (const k in c) if ($(k)) $(k).value = c[k]; } catch (e) {}
+function ursoVis() { const bl = $('balao'); if (bl && (tela !== 'cardapio' || scrollY > 120)) bl.remove(); $('urso').style.opacity = (tela === 'ok' || (tela === 'cardapio' && scrollY < 380)) ? 1 : 0; }
+addEventListener('scroll', ursoVis, { passive: true });
+
+setTimeout(()=>{const b=$('balao');if(!b)return;b.style.opacity=0;setTimeout(()=>b.remove(),700)},4000);
+fetch('/api/menu').then(r => r.json()).then(m => { MENU = m; statusLoja(); montar(); ajustes(); render(); });
+setInterval(() => fetch('/api/menu').then(r => r.json()).then(m => { if ((m.aberto !== false) !== (MENU.aberto !== false)) { MENU.aberto = m.aberto; statusLoja(); montar(); render(); } }).catch(() => {}), 60000);
+function statusLoja() {
+  const fechado = MENU.aberto === false, t = document.querySelector('.tag');
+  t.textContent = fechado ? 'Fechado agora' : 'Aberto agora'; t.style.color = fechado ? '#ff9aa8' : ''; t.style.borderColor = fechado ? '#ff9aa855' : '';
+  let a = $('avisoFechado');
+  if (fechado && !a) document.querySelector('main').insertAdjacentHTML('afterbegin', '<div class="fechado" id="avisoFechado">🔴 Estamos fechados no momento. Você pode ver o cardápio, mas só dá pra pedir quando abrirmos.</div>');
+  if (!fechado && a) a.remove();
+}
+
+const nomeP = n => esc(n).replace(/Prime/g, '<span class="y">Prime</span>');
+const saboresDe = p => Array.isArray(p.sabores) ? p.sabores : (MENU.sabores || []);
+function montar() {
+  const cats = [];
+  MENU.produtos.forEach(p => { const c = p.categoria || 'Cardápio'; let g = cats.find(x => x.nome === c); if (!g) cats.push(g = { nome: c, itens: [] }); g.itens.push(p); });
+  const foto = p => p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : '';
+  const linha = p => `<button class="pr" id="p_${p.id}" onclick="abrir('${p.id}')"><div class="txt"><h3>${nomeP(p.nome)}</h3><div class="d">${esc(p.descricao)}</div><div class="preco">${real(p.preco)}</div></div><div class="foto">${foto(p)}<span class="qt" style="display:none"></span></div></button>`;
+  const cartao = p => `<button class="dest" id="p_${p.id}" onclick="abrir('${p.id}')"><div class="dfoto">${foto(p)}<span class="qt" style="display:none"></span></div><h3>${nomeP(p.nome)}</h3><div class="d">${esc(p.descricao)}</div><div class="preco">${real(p.preco)}</div></button>`;
+  $('cardapio').innerHTML = (cats.length > 1 ? `<div class="cats">${cats.map((c, i) => `<button class="${i ? '' : 'on'}" onclick="irCat(${i},this)">${esc(c.nome)}</button>`).join('')}</div>` : '') +
+    cats.map((c, i) => { const fixo = c.itens.every(p => !saboresDe(p).length);
+      return `<div class="sec" id="cat${i}"><h2>${esc(c.nome)}</h2><small>${fixo ? 'combos prontos' : 'escolha o sabor'}</small></div>` + (fixo ? `<div class="dest-grid">${c.itens.map(cartao).join('')}</div>` : `<div class="lista-p">${c.itens.map(linha).join('')}</div>`); }).join('') +
+    `${MENU.contato ? `<a class="contato" href="https://wa.me/${esc(MENU.contato)}" target="_blank" rel="noopener">💬 Falar com a loja no WhatsApp</a>` : ''}<footer>Açaí <span class="y">Prime</span> © 2026</footer>`;
+}
+function irCat(i, el) { document.querySelectorAll('.cats button').forEach(b => b.classList.toggle('on', b === el)); document.getElementById('cat' + i).scrollIntoView({ behavior: 'smooth' }); }
+const ico = s => { s = s.toLowerCase(); return s.includes('nutella') ? '🍫' : s.includes('ovomaltine') ? '🥤' : s.includes('ninho') ? '🥛' : s.includes('guaran') ? '⚡' : s.includes('maracuj') ? '🟡' : s.includes('banana') ? '🍌' : s.includes('morango') ? '🍓' : s.includes('condensado') ? '🍮' : s.includes('leite') ? '🥛' : s.includes('paçoca') || s.includes('pacoca') ? '🥜' : s.includes('avel') ? '🌰' : s.includes('granola') ? '🥣' : s.includes('zero') ? '🌿' : '🍇'; };
+let SH = { id: null, sabor: null, qtd: 1 };
+function abrir(id) {
+  if (MENU.aberto === false) return toast('Estamos fechados no momento. Volte quando abrirmos! 💜', 'erro');
+  const p = MENU.produtos.find(x => x.id === id), sabs = saboresDe(p); SH = { id, sabor: null, qtd: 1, livre: !sabs.length };
+  const ing = p.descricao.includes('+') ? p.descricao.split('+').map(x => x.trim()).filter(Boolean) : [];
+  $('shBody').innerHTML = `<div class="sh-img${p.foto ? ' ft' : ''}">${p.foto ? `<div class="bg" style="background-image:url('${esc(p.foto)}')"></div><img src="${esc(p.foto)}" alt="">` : ''}</div>
+    <div class="sh-head"><h2>${nomeP(p.nome)}</h2><p>${esc(p.descricao)}</p><b>${real(p.preco)}</b></div>` +
+    (sabs.length ? `<div class="grp"><div><b>Escolha o sabor</b><small>Escolha 1 opção</small></div><span class="obr" id="obr">Obrigatório</span></div>
+    ${sabs.map((s, i) => `<label class="opt"><span>${ico(s)}&nbsp; ${esc(s)}</span><input type="radio" name="sab" onchange="escolher(${i})"><i class="rd"></i></label>`).join('')}`
+    : ing.length ? `<div class="grp"><div><b>O que vem no seu Prime</b><small>${ing.length} ingredientes</small></div></div>${ing.map(x => `<div class="opt"><span>${ico(x)}&nbsp; ${esc(x)}</span><i class="ck">✓</i></div>`).join('')}` : '');
+  history.pushState({ v: 'sheet' }, ''); $('shBody').scrollTop = 0; $('sheetBg').classList.add('on'); document.body.style.overflow = 'hidden'; shRender();
+}
+function escolher(i) { SH.sabor = saboresDe(MENU.produtos.find(x => x.id === SH.id))[i]; shRender(); }
+function fecharUI() { $('sheetBg').classList.remove('on'); document.body.style.overflow = ''; }
+// o botão "voltar" do celular fecha a janela / volta ao cardápio, em vez de sair do site
+function fechar() { if (history.state && history.state.v === 'sheet') history.back(); else fecharUI(); }
+function voltar() { if (history.state && history.state.v === 'checkout') history.back(); else mostrar('cardapio'); }
+addEventListener('popstate', () => { if ($('sheetBg').classList.contains('on')) fecharUI(); else if (tela === 'checkout') mostrar('cardapio'); });
+function ajustes() {
+  if (!MENU.pix) { document.querySelector('input[name=pg][value=Pix]').closest('label').style.display = 'none'; document.querySelector('input[name=pg][value=Dinheiro]').checked = true; pg(); }
+}
+function validar() {
+  document.querySelectorAll('.inv').forEach(e => e.classList.remove('inv'));
+  const dig = $('telefone').value.replace(/\D/g, '');
+  if ($('nome').value.trim().length < 2) return { el: $('nome'), msg: 'Diga seu nome.' };
+  if (dig.length < 10 || dig.length > 13) return { el: $('telefone'), msg: 'Confira o WhatsApp com DDD. Ex: (14) 99999-9999' };
+  if (!retirada() && !$('rua').value.trim()) return { el: $('rua'), msg: 'Faltou o nome da rua.' };
+  if (!retirada() && !$('numero').value.trim()) return { el: $('numero'), msg: 'Faltou o número da casa. Se não tiver, escreva S/N.' };
+  if (!retirada() && !$('bairro').value.trim()) return { el: $('bairro'), msg: 'Faltou o bairro.' };
+  if (forma() === 'Dinheiro' && $('troco').value) { const t = parseFloat($('troco').value.replace(',', '.')); if (!t || t < totais().tot) return { el: $('troco'), msg: 'O troco precisa ser maior que ' + real(totais().tot) + '.' }; }
+  return null;
+}
+document.addEventListener('input', e => e.target.classList.remove('inv'));
+addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+function mq(d) { SH.qtd = Math.max(1, Math.min(20, SH.qtd + d)); shRender(); }
+function shRender() {
+  const p = MENU.produtos.find(x => x.id === SH.id), b = $('shAdd'), pronto = SH.livre || SH.sabor;
+  $('shQ').textContent = SH.qtd; b.disabled = !pronto;
+  b.textContent = pronto ? 'Adicionar  ' + real(p.preco * SH.qtd) : 'Escolha um sabor';
+  const o = $('obr'); if (o) { o.textContent = SH.sabor ? '✓ Escolhido' : 'Obrigatório'; o.classList.toggle('ok', !!SH.sabor); }
+}
+function addSheet() {
+  if (!(SH.livre || SH.sabor) || MENU.aberto === false) return;
+  const { id, qtd } = SH, sabor = SH.sabor || '', ex = carrinho.find(i => i.id === id && i.sabor === sabor);
+  ex ? ex.qtd += qtd : carrinho.push({ id, sabor, qtd });
+  fechar(); render(); toast('Adicionado ao carrinho');
+  const u = $('urso'); u.classList.remove('hop'); void u.offsetWidth; u.classList.add('hop'); setTimeout(() => u.classList.remove('hop'), 460);
+}
+function qtd(i, d) { carrinho[i].qtd += d; if (carrinho[i].qtd < 1) carrinho.splice(i, 1); render(); }
+const forma = () => document.querySelector('input[name=pg]:checked').value;
+function pg() {
+  const f = forma();
+  $('pgPix').style.display = f === 'Pix' ? 'block' : 'none';
+  $('pgDin').style.display = f === 'Dinheiro' ? 'block' : 'none';
+  $('pgCar').style.display = f === 'Cartão' ? 'block' : 'none';
+  const t = parseFloat(($('troco').value || '').replace(',', '.')), tot = totais().tot;
+  $('trocoCalc').textContent = !t ? '' : t < tot ? 'O valor precisa ser maior que ' + real(tot) : 'Seu troco: ' + real(t - tot);
+  if (tela === 'checkout' && !$('btn').disabled) $('btn').textContent = `${f === 'Pix' ? 'Finalizar e pagar com Pix' : 'Finalizar pedido'} • ${real(tot)}`;
+}
+const retirada = () => document.querySelector('input[name=modo]:checked').value === 'retirada';
+function totais() {
+  const sub = carrinho.reduce((s, i) => s + MENU.produtos.find(p => p.id === i.id).preco * i.qtd, 0);
+  const ent = carrinho.length && !retirada() ? MENU.taxaEntrega : 0;
+  return { sub, ent, tot: sub + ent };
+}
+function render() {
+  if (!MENU) return;
+  const t = totais(), n = carrinho.reduce((s, i) => s + i.qtd, 0);
+  $('itens').innerHTML = carrinho.map((i, k) => {
+    const p = MENU.produtos.find(x => x.id === i.id);
+    return `<div class="item"><span>${esc(p.nome)}<br><small>${esc(i.sabor)}</small></span>
+      <span class="qtd"><button onclick="qtd(${k},-1)">−</button> ${i.qtd} <button onclick="qtd(${k},1)">+</button></span></div>`;
+  }).join('');
+  if ($('trocoCalc')) pg();
+  $('sub').textContent = real(t.sub); $('ent').textContent = real(t.ent); $('tot').textContent = real(t.tot);
+  $('endBox').style.display = retirada() ? 'none' : 'block';
+  MENU.produtos.forEach(p => { const q = carrinho.filter(i => i.id === p.id).reduce((t, i) => t + i.qtd, 0), e = document.querySelector(`#p_${p.id} .qt`); if (e) { e.textContent = q; e.style.display = q ? 'grid' : 'none'; } });
+  const b = $('btn');
+  if (tela === 'ok') { $('bar').style.display = 'none'; return; }
+  if (MENU.aberto === false) { b.disabled = true; b.textContent = 'Fechado no momento'; return; }
+  if (!carrinho.length) { b.disabled = true; b.textContent = 'Carrinho vazio'; if (tela === 'checkout') mostrar('cardapio'); return; }
+  b.disabled = false;
+  b.textContent = tela === 'cardapio' ? `Ver carrinho (${n}) • ${real(t.tot)}` : `${forma() === 'Pix' ? 'Finalizar e pagar com Pix' : 'Finalizar pedido'} • ${real(t.tot)}`;
+}
+function mostrar(t) { tela = t; ['cardapio', 'checkout', 'ok'].forEach(s => $(s).style.display = s === t ? 'block' : 'none'); $('hero').style.display = t === 'cardapio' ? 'flex' : 'none'; $('urso').classList.toggle('baixo', t === 'ok'); const bl=$('balao'); if(bl&&t!=='cardapio') bl.remove(); scrollTo(0, 0); render(); ursoVis(); }
+async function acao() {
+  if (tela === 'cardapio') { history.pushState({ v: 'checkout' }, ''); return mostrar('checkout'); }
+  $('erro').textContent = '';
+  const falta = validar();
+  if (falta) { toast(falta.msg, 'erro'); falta.el.classList.add('inv'); falta.el.focus(); falta.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+  const b = $('btn'); b.disabled = true; b.textContent = 'Enviando...';
+  try {
+    const r = await fetch('/api/pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nome: $('nome').value.trim(), telefone: $('telefone').value, endereco: $('rua').value.trim() + ', ' + $('numero').value.trim(),
+        retirada: retirada(), bairro: $('bairro').value.trim(), complemento: $('complemento').value.trim(), pagamento: forma(), troco: forma()==='Dinheiro' ? $('troco').value : '', obs: $('obs').value.trim(), itens: carrinho }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.erro || 'Erro');
+    try { localStorage.setItem('acai_cli', JSON.stringify({ nome: $('nome').value.trim(), telefone: $('telefone').value, rua: $('rua').value.trim(), numero: $('numero').value.trim(), bairro: $('bairro').value.trim(), complemento: $('complemento').value.trim() })); } catch (e) {}
+    location.href = 'pedido.html?id=' + j.token; return;
+  } catch (e) { $('erro').textContent = e.message; toast(e.message, 'erro'); render(); }
+}
+</script>
+</body>
+</html>

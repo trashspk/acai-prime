@@ -1,0 +1,9 @@
+.env
+node_modules/
+pedidos.json
+pedidos.json.*
+menu.json.tmp
+whatsapp-sessao/
+fotos/*
+!fotos/.gitkeep
+*.log

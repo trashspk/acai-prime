@@ -1,0 +1,17 @@
+{
+  "name": "acai-prime",
+  "version": "1.0.0",
+  "description": "Card\u00e1pio de a\u00e7a\u00ed na garrafa com pedido e confirma\u00e7\u00e3o no WhatsApp",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "qrcode": "^1.5.4",
+    "@whiskeysockets/baileys": "6.7.21",
+    "pino": "^9.5.0"
+  }
+}

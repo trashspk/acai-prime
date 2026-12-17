@@ -1,0 +1,20 @@
+# Plano gratuito (demonstração): sem disco, dados somem ao reiniciar.
+services:
+  - type: web
+    name: acai-prime
+    runtime: node
+    plan: free
+    healthCheckPath: /saude
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: WHATSAPP_PROVEDOR
+        value: teste
+      - key: LOJA_NOME
+        value: Açaí Prime
+      - key: PIX_CHAVE
+        value: 123e4567-e89b-12d3-a456-426614174000
+      - key: LOJA_WHATSAPP
+        value: "5514999999999"
+      - key: ADMIN_SENHA
+        sync: false

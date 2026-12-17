@@ -1,0 +1,256 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Painel – Açaí Prime</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#12061f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍇%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+:root{--c0:#ff4d9d;--c1:#ffb020;--c2:#5eb6ff;--c3:#4ade80;--cx:#ff6b81;--sup:#1d0c30}
+body{padding-bottom:96px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login .card{width:100%;max-width:380px;text-align:center;padding:28px}
+.login .logo{font-size:34px;margin-bottom:4px}.login p{color:var(--mut);margin:0 0 6px}
+.hd{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#12061fe8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em}.brand b{color:#ffd426}.brand small{display:block;font-family:Figtree,sans-serif;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:-2px}
+.sw{display:flex;align-items:center;gap:10px;background:var(--sup);border:1px solid var(--line);padding:6px 6px 6px 14px;border-radius:99px;color:var(--txt);font-size:13px}
+.sw i{position:relative;width:46px;height:26px;border-radius:99px;background:#3a2a4d;transition:background .25s}
+.sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw.on i{background:var(--c3)}.sw.on i:after{transform:translateX(20px)}
+main{max-width:720px;margin:0 auto;padding:12px 14px 20px}
+.stats{display:grid;grid-template-columns:1.35fr .8fr 1.1fr;gap:8px;margin-bottom:12px}
+.stat{background:linear-gradient(160deg,#2b1250,#1a0b2d);border:1px solid var(--line);border-radius:18px;padding:11px 13px}
+.stat small{display:block;color:var(--mut);font-size:11px;font-weight:600}.stat b{font-family:var(--disp);font-size:18px;color:#fff;white-space:nowrap}.stat:first-child b{color:#ffd426;font-size:22px}
+.tabs{position:sticky;top:64px;z-index:15;display:flex;gap:4px;overflow-x:auto;padding:8px 0;margin:0 -14px;padding-left:14px;padding-right:14px;background:linear-gradient(#12061f 78%,#12061f00);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;gap:4px;background:var(--sup);color:var(--mut);border:1px solid var(--line);padding:10px 6px;font-size:13px;white-space:nowrap}
+.tab em{font-style:normal;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#34195a;color:var(--txt);font-size:12px;display:grid;place-items:center}
+.tab.on{background:#fff;color:#1a0b2d;border-color:#fff}.tab.on em{background:#1a0b2d;color:#fff}
+.tab.has em{background:var(--c0);color:#fff;animation:pulsa 1.6s infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 6px #ff4d9d33}}
+.oc{position:relative;background:linear-gradient(160deg,#241040,#1a0b2d);border:1px solid var(--line);border-radius:22px;padding:15px 15px 14px 19px;margin:11px 0;overflow:hidden}
+.oc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--cor,var(--c0))}
+.oc.s0{--cor:var(--c0)}.oc.s1{--cor:var(--c1)}.oc.s2,.oc.s3{--cor:var(--c2)}.oc.s4{--cor:var(--c3)}.oc.sx{--cor:var(--cx)}
+.oc.s0.pronto{box-shadow:0 0 0 1px var(--c0),0 12px 34px #ff4d9d22}.oc.s4,.oc.sx{opacity:.8}
+.o1{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}
+.o1 .n{font-family:var(--disp);font-weight:800;font-size:15px;color:#fff}.o1 .sp{flex:1}
+.tg{font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:99px;color:#1a0b2d;background:var(--cor);white-space:nowrap}
+.o2{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-top:8px}
+.o2 h3{margin:0;font-family:var(--disp);font-size:20px;font-weight:700}.o2 p{margin:3px 0 0;color:var(--mut);font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.o2 .v{font-family:var(--disp);font-size:22px;font-weight:800;white-space:nowrap}
+.pg{display:inline-block;margin-top:10px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:99px;background:#ffffff12;color:var(--txt)}
+.pg.am{background:#ffb02022;color:#ffd08a}.pg.vd{background:#4ade8022;color:#9cf0b9}
+.acoes{display:flex;gap:8px;margin-top:12px;align-items:stretch}.acoes button{padding:14px 16px;font-size:15px;white-space:nowrap}.acoes .bt2{flex:0 0 auto}
+.pri{background:linear-gradient(135deg,var(--ouro2),var(--ouro));color:#1a0516;flex:1}
+.bt2{background:#34195a;color:var(--txt)}
+.mais{display:block;width:100%;margin-top:6px;background:none;color:var(--mut);font-size:13px;padding:8px}
+.dt{display:none;border-top:1px solid var(--line);margin-top:6px;padding-top:12px;font-size:14px;line-height:1.55}
+.oc.ab .dt{display:block}
+.dt .it{background:#10061d;border-radius:14px;padding:10px 13px;margin-bottom:10px;line-height:1.8}.dt .it small{color:var(--mut)}
+.dt .l{color:var(--mut);margin:6px 0}.dt .l b{color:var(--txt)}
+.dt .lk{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.dt .lk a,.dt .lk button{flex:1;text-align:center;background:#34195a;color:var(--txt);text-decoration:none;font-weight:800;font-size:13px;padding:11px 12px;border-radius:99px;min-width:90px}
+.vz{text-align:center;color:var(--mut);padding:44px 20px;line-height:1.7}.vz i{display:block;font-style:normal;font-size:44px;margin-bottom:6px}
+.sc{margin:18px 2px 8px;font-family:var(--disp);font-size:19px;font-weight:700}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}.kpi{background:linear-gradient(160deg,#2b1250,#1a0b2d);border:1px solid var(--line);border-radius:20px;padding:15px}
+.kpi small{color:var(--mut);display:block;font-size:12px}.kpi b{font-family:var(--disp);font-size:26px;display:block;margin:4px 0;color:#fff}.kpi span{font-size:12px;color:var(--mut)}
+.kpi.big{grid-column:1/-1;border-color:#ffd42655}.kpi.big b{font-size:40px;color:#ffd426}
+.graf{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:8px}.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.col i{width:100%;background:linear-gradient(#ffe36e,#ff4d9d);border-radius:5px 5px 0 0;min-height:3px}.col small{font-size:9px;color:var(--mut);margin-top:3px}
+.rw{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.rw:last-child{border:0}
+.pd{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;background:linear-gradient(160deg,#241040,#1a0b2d);border:1px solid var(--line);border-radius:20px;padding:11px;margin:9px 0}
+.pd.off{opacity:.5}.pd .th{width:70px;height:70px;border-radius:14px;background:#34195a center/cover;display:grid;place-items:center;font-size:24px}
+.pd h4{margin:0;font-size:15.5px}.pd small{color:var(--mut);font-size:12.5px}.pd b{color:#ffd426}
+.mini{background:none;color:var(--ouro2);font-size:13px;padding:8px 10px}
+.ed{display:none;grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}.pd.ab .ed{display:block}
+.ed label{margin:10px 0 4px;font-size:12px}.ed .lin{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ed .lin button{background:#34195a;color:var(--txt);font-size:13px;padding:10px 14px}
+.ed .ft{width:100%;height:150px;border-radius:16px;background:#34195a center/cover;display:grid;place-items:center;color:var(--mut);font-size:13px;cursor:pointer;text-align:center}
+.savebar{position:fixed;left:12px;right:12px;bottom:84px;z-index:25;display:none;align-items:center;justify-content:space-between;gap:10px;background:#fff;color:#1a0b2d;border-radius:20px;padding:11px 12px 11px 18px;font-weight:800;font-size:14px;box-shadow:0 14px 40px #000a}
+.savebar.on{display:flex;animation:sobe .3s}.savebar button{background:linear-gradient(135deg,var(--ouro2),var(--ouro));color:#1a0516;padding:12px 20px}
+#abas{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#12061ff5;backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+#abas button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px;font-size:11.5px;background:transparent;color:var(--mut);border-radius:14px}
+#abas button i{font-style:normal;font-size:22px}#abas button.on{background:#ff4d9d26;color:var(--ouro2)}
+#abas .dot{position:absolute;top:4px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:9px;background:var(--c0);color:#fff;font-size:11px;display:none;place-items:center;padding:0 5px;font-weight:800}
+.avs{margin:0 0 12px;border-color:#7a2a3a;background:#2a1018;display:none}
+.lj{display:flex;justify-content:space-between;align-items:center;gap:12px}.lj .det{color:var(--mut);font-size:13px;margin-top:2px;line-height:1.45}
+@media(max-width:380px){.tab{font-size:12px;padding:10px 5px}.tab em{min-width:18px;height:18px;font-size:11px}}
+.dt .lk a,.dt .lk button{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;padding:13px 8px}
+</style></head><body>
+<div class="login" id="login"><div class="card"><div class="logo">Açaí <b style="color:#ffd426">Prime</b></div><p>Painel da loja</p>
+  <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')entrar()">
+  <div class="erro" id="erro"></div><br><button class="add" style="width:100%;padding:16px" onclick="entrar()">Entrar</button></div></div>
+
+<div id="app" style="display:none">
+  <header class="hd"><div class="brand">Açaí <b>Prime</b><small>Painel da loja</small></div>
+    <button class="sw" id="sw" onclick="alternar()"><span id="swTxt">…</span><i></i></button></header>
+  <main>
+    <div class="card avs" id="aviso"><b style="color:#ff9aa8">⚠️ Armazenamento temporário!</b><div class="det" style="color:var(--mut);font-size:13px;margin-top:4px">O servidor não tem disco permanente (DATA_DIR). Pedidos, fotos e a conexão do WhatsApp serão apagados quando ele reiniciar. Veja o LEIA-ME.</div></div>
+    <div class="stats" id="stats"></div>
+
+    <section id="vPed"><div class="tabs" id="tabs"></div><div id="lista"></div></section>
+    <section id="vRes" style="display:none"></section>
+    <section id="vCar" style="display:none">
+      <div class="card"><h2 style="margin-top:0">Taxa de entrega</h2><input id="taxa" inputmode="decimal" oninput="marca()"></div>
+      <div id="prods"></div><datalist id="cats"></datalist>
+      <button class="add" style="width:100%;background:#34195a;color:var(--txt);margin-top:6px" onclick="novo()">+ Adicionar produto</button>
+    </section>
+    <section id="vLoja" style="display:none"></section>
+  </main>
+  <div class="savebar" id="savebar"><span>Alterações não salvas</span><button onclick="salvarMenu()">Salvar</button></div>
+  <nav id="abas">
+    <button class="on" id="nPed" onclick="ir('Ped')"><i>🧾</i>Pedidos<span class="dot" id="dotPed"></span></button>
+    <button id="nRes" onclick="ir('Res')"><i>📊</i>Resumo</button>
+    <button id="nCar" onclick="ir('Car')"><i>🍇</i>Cardápio</button>
+    <button id="nLoja" onclick="ir('Loja')"><i>⚙️</i>Loja<span class="dot" id="dotLoja">!</span></button>
+  </nav>
+</div>
+<script src="/ui.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const real = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let senha = '', M = null, LISTA = [], tab = 'N', abertos = new Set(), conhecidos = null, PEND = 0, sujo = false, iniciado = false, RES = null;
+async function api(url, opt = {}) {
+  const r = await fetch(url, { ...opt, headers: { 'Content-Type': 'application/json', 'x-senha': senha } });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erro || 'Erro');
+  return r.json();
+}
+async function entrar() {
+  senha = $('senha').value;
+  try {
+    await carregar(); try { localStorage.setItem('acai_senha', senha); } catch (e) {}
+    $('login').style.display = 'none'; $('app').style.display = 'block';
+    await carregarMenu(); resumo(); verWA();
+    if (!iniciado) { iniciado = true; setInterval(carregar, 8000); setInterval(resumo, 20000); setInterval(verWA, 6000); }
+  } catch (e) { $('erro').textContent = e.message; }
+}
+function sair() { try { localStorage.removeItem('acai_senha'); } catch (e) {} location.reload(); }
+function ir(v) {
+  ['Ped', 'Res', 'Car', 'Loja'].forEach(k => { $('v' + k).style.display = k === v ? 'block' : 'none'; $('n' + k).classList.toggle('on', k === v); });
+  if (v === 'Res') resumo(); if (v === 'Loja') verWA(); scrollTo(0, 0);
+}
+
+/* ---------- PEDIDOS ---------- */
+function beep() { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(); o.connect(c.destination); o.frequency.value = 880; o.start(); setTimeout(() => { o.stop(); c.close(); }, 400); } catch (e) {} }
+const wa = p => `https://wa.me/${p.telefone}?text=${encodeURIComponent(`Olá, ${p.nome}! Sobre o seu pedido ${p.numero} no Açaí Prime 💜 Acompanhe: ${location.origin}/pedido.html?id=${p.token}`)}`;
+const mapa = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.endereco + ', ' + p.bairro);
+const ago = d => { const m = Math.floor((Date.now() - new Date(d)) / 60000); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h` : new Date(d).toLocaleDateString('pt-BR'); };
+const NOME = p => p.cancelado ? 'Recusado' : ['Novo', 'Em preparo', 'Pronto', p.retirada ? 'Pronto p/ retirar' : 'Saiu p/ entrega', p.retirada ? 'Retirado' : 'Entregue'][p.status];
+const PROX = p => ({ 1: '🍇 Pedido pronto', 2: p.retirada ? '🛍️ Pronto pra retirar' : '🛵 Saiu para entrega', 3: p.retirada ? '✅ Cliente retirou' : '✅ Entregue' })[p.status];
+const unpaid = p => p.pagamento === 'Pix' && !p.pagoInformado;
+const pronto = p => p.status === 0 && !p.cancelado && !unpaid(p);
+const GRUPOS = { N: p => !p.cancelado && p.status === 0, P: p => !p.cancelado && p.status === 1, E: p => !p.cancelado && (p.status === 2 || p.status === 3), F: p => p.cancelado || p.status >= 4 };
+async function mudar(t, s) { try { await api(`/api/admin/pedido/${t}/status`, { method: 'POST', body: JSON.stringify({ status: s }) }); if (s === 1) toast('Pedido aceito! O cliente foi avisado no WhatsApp.'); await carregar(); } catch (e) { toast(e.message, 'erro'); } }
+async function recusar(t) {
+  const m = await perguntar('Recusar este pedido? Se quiser, diga o motivo (o cliente recebe no WhatsApp).', 'Motivo (opcional)', 'Recusar'); if (m === null) return;
+  try { await api(`/api/admin/pedido/${t}/recusar`, { method: 'POST', body: JSON.stringify({ motivo: m }) }); toast('Pedido recusado. O cliente foi avisado.'); carregar(); } catch (e) { toast(e.message, 'erro'); }
+}
+function abrirDet(t) { abertos.has(t) ? abertos.delete(t) : abertos.add(t); desenharLista(); }
+function card(p) {
+  const pg = p.pagamento === 'Dinheiro' ? [p.troco ? `💵 Dinheiro · troco p/ ${real(p.troco)} (levar ${real(p.troco - p.total)})` : '💵 Dinheiro · sem troco', ''] : p.pagamento === 'Cartão' ? ['💳 Cartão · levar a maquininha', ''] : p.pagoInformado ? ['💠 Pix informado como pago · confira no banco', 'vd'] : ['⏳ Pix · aguardando o cliente pagar', 'am'];
+  const cls = p.cancelado ? 'sx' : 's' + p.status, resumoIt = p.itens.map(i => `${i.qtd}x ${esc(i.nome)}${i.sabor ? ' (' + esc(i.sabor) + ')' : ''}`).join(' · ');
+  const principal = p.cancelado || p.status >= 4 ? '' : p.status === 0
+    ? `<div class="acoes"><button class="pri" onclick="mudar('${p.token}',1)">✅ Aceitar pedido</button><button class="bt2" onclick="recusar('${p.token}')">Recusar</button></div>`
+    : `<div class="acoes"><button class="pri" onclick="mudar('${p.token}',${p.status + 1})">${PROX(p)}</button></div>`;
+  return `<article class="oc ${cls} ${pronto(p) ? 'pronto' : ''} ${abertos.has(p.token) ? 'ab' : ''}">
+    <div class="o1"><span class="n" title="Pedido ${esc(p.numero)}">#${esc(String(p.numero).slice(-4))}</span><span>${ago(p.data)}</span><span>· ${p.retirada ? '🛍️ Retirada' : '🛵 Entrega'}</span><span class="sp"></span><span class="tg">${NOME(p)}</span></div>
+    <div class="o2"><div><h3>${esc(p.nome)}</h3><p>${resumoIt}</p></div><span class="v">${real(p.total)}</span></div>
+    <span class="pg ${pg[1]}">${pg[0]}</span>${principal}
+    <button class="mais" onclick="abrirDet('${p.token}')">${abertos.has(p.token) ? 'Ocultar detalhes ▴' : 'Ver detalhes ▾'}</button>
+    <div class="dt"><div class="it">${p.itens.map(i => `<div><b>${i.qtd}x</b> ${esc(i.nome)}${i.sabor ? ` <small>${esc(i.sabor)}</small>` : ''}</div>`).join('')}</div>
+      ${p.retirada ? '<div class="l">🛍️ <b>Retirada no local</b></div>' : `<div class="l">📍 <b>${esc(p.endereco)}</b> – ${esc(p.bairro)}${p.complemento ? ' (' + esc(p.complemento) + ')' : ''}</div>`}
+      ${p.obs ? `<div class="l">📝 ${esc(p.obs)}</div>` : ''}
+      <div class="l">Subtotal ${real(p.subtotal)} · Entrega ${real(p.entrega)} · <b>Total ${real(p.total)}</b></div>
+      <div class="l">Pedido ${esc(p.numero)} · ${new Date(p.data).toLocaleString('pt-BR')}</div>
+      ${p.cancelado && p.motivo ? `<div class="l">❌ Motivo: ${esc(p.motivo)}</div>` : ''}
+      <div class="lk"><a href="${wa(p)}" target="_blank" rel="noopener">💬 WhatsApp</a><a href="tel:+${p.telefone}">📞 Ligar</a>${p.retirada ? '' : `<a href="${mapa(p)}" target="_blank" rel="noopener">🗺️ Mapa</a>`}
+        ${!p.cancelado && p.status > 1 && p.status < 4 ? `<button onclick="mudar('${p.token}',${p.status - 1})">↩ Voltar etapa</button>` : ''}${!p.cancelado && p.status > 0 && p.status < 4 ? `<button onclick="recusar('${p.token}')">Cancelar pedido</button>` : ''}</div></div></article>`;
+}
+async function carregar() {
+  LISTA = await api('/api/admin/pedidos');
+  const novos = LISTA.filter(pronto); PEND = novos.length;
+  document.title = (PEND ? `(${PEND}) ` : '') + 'Painel – Açaí Prime';
+  const d = $('dotPed'); d.textContent = PEND; d.style.display = PEND ? 'grid' : 'none';
+  if (conhecidos && novos.some(p => !conhecidos.has(p.token))) { beep(); toast('Novo pedido chegou! 🔔'); }
+  conhecidos = new Set(novos.map(p => p.token));
+  desenharLista();
+}
+function desenharLista() {
+  const rot = { N: 'Novos', P: 'Preparo', E: 'Prontos', F: 'Feitos' };
+  $('tabs').innerHTML = Object.keys(rot).map(k => { const n = LISTA.filter(GRUPOS[k]).length; return `<button class="tab ${tab === k ? 'on' : ''} ${k === 'N' && PEND ? 'has' : ''}" onclick="tab='${k}';desenharLista()">${rot[k]}${k !== 'F' ? `<em>${n}</em>` : ''}</button>`; }).join('');
+  let l = LISTA.filter(GRUPOS[tab]);
+  if (tab === 'N') l = [...l.filter(pronto), ...l.filter(p => !pronto(p))];
+  const vazio = { N: ['😴', 'Nenhum pedido novo.<br>Quando chegar, o painel toca e vibra.'], P: ['👩‍🍳', 'Nada em preparo agora.'], E: ['🛵', 'Nenhum pedido pronto ou em entrega.'], F: ['📭', 'Ainda não há pedidos finalizados.'] }[tab];
+  $('lista').innerHTML = l.length ? l.slice(0, 60).map(card).join('') : `<div class="vz"><i>${vazio[0]}</i>${vazio[1]}</div>`;
+}
+
+/* ---------- RESUMO ---------- */
+async function resumo() {
+  const r = RES = await api('/api/admin/resumo');
+  $('stats').innerHTML = `<div class="stat"><small>Hoje</small><b>${real(r.hoje.total)}</b></div><div class="stat"><small>Pedidos</small><b>${r.hoje.pedidos}</b></div><div class="stat"><small>Ticket médio</small><b>${real(r.hoje.ticket)}</b></div>`;
+  const k = (t, v, c = '') => `<div class="kpi ${c}"><small>${t}</small><b>${real(v.total)}</b><span>${v.pedidos} pedido${v.pedidos === 1 ? '' : 's'} · ticket ${real(v.ticket)}</span></div>`;
+  const max = Math.max(1, ...r.dias.map(d => d.total)), lin = (a, f) => a.length ? a.map(f).join('') : '<div class="rw" style="color:var(--mut)">Sem vendas ainda.</div>';
+  $('vRes').innerHTML = `<div class="kpis">${k('Esta semana', r.semana)}${k('Este mês', r.mes)}</div>
+    <div class="card"><h2 style="margin-top:0">Últimos 14 dias</h2><div class="graf">${r.dias.map(d => `<div class="col" title="${d.dia}: ${real(d.total)}"><i style="height:${Math.round(d.total / max * 100)}%"></i><small>${d.dia.slice(8)}</small></div>`).join('')}</div></div>
+    <div class="card"><h2 style="margin-top:0">🏆 Mais vendidos no mês</h2>${lin(r.top, t => `<div class="rw"><span>${esc(t.nome)}</span><b>${t.qtd}</b></div>`)}</div>
+    <div class="card"><h2 style="margin-top:0">Recebido por pagamento (mês)</h2>${lin(r.pagamentos, t => `<div class="rw"><span>${esc(t.nome)}</span><b>${real(t.total)}</b></div>`)}</div>
+    <div class="det" style="color:var(--mut);font-size:12.5px;line-height:1.5">Conta só pedidos aceitos (recusados ficam de fora). Valores incluem a taxa de entrega. A semana começa na segunda.</div>`;
+}
+
+/* ---------- CARDÁPIO ---------- */
+async function carregarMenu() { M = await api('/api/admin/menu'); $('taxa').value = String(M.taxaEntrega).replace('.', ','); M.produtos.forEach(p => { if (!Array.isArray(p.sabores)) p.sabores = [...(M.sabores || [])]; }); sujo = false; desenhar(); pintaAberto(); }
+function marca() { sujo = true; $('savebar').classList.add('on'); }
+let edAb = new Set();
+function desenhar() {
+  $('savebar').classList.toggle('on', sujo);
+  $('cats').innerHTML = [...new Set(M.produtos.map(p => p.categoria).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('');
+  $('prods').innerHTML = M.produtos.map((p, i) => `<div class="pd ${p.ativo === false ? 'off' : ''} ${edAb.has(i) ? 'ab' : ''}">
+    <div class="th" style="${p.foto ? `background-image:url(&quot;${esc(p.foto)}&quot;)` : ''}">${p.foto ? '' : '🍇'}</div>
+    <div><h4>${esc(p.nome) || 'Novo produto'}</h4><small>${esc(p.categoria || 'Sem grupo')} · <b>${p.preco === '' ? '—' : real(String(p.preco).replace(',', '.'))}</b>${p.ativo === false ? ' · escondido' : ''}</small></div>
+    <button class="mini" onclick="edAb.has(${i}) ? edAb.delete(${i}) : edAb.add(${i}); desenhar()">${edAb.has(i) ? 'Fechar' : 'Editar'}</button>
+    <div class="ed"><div class="ft" style="${p.foto ? `background-image:url(&quot;${esc(p.foto)}&quot;)` : ''}" onclick="$('f${i}').click()">${p.foto ? '' : '📷 Tocar pra pôr foto'}</div><input type="file" accept="image/*" id="f${i}" style="display:none" onchange="foto(${i},this)">
+      <label>Nome</label><input value="${esc(p.nome)}" oninput="M.produtos[${i}].nome=this.value;marca()">
+      <label>Descrição</label><input value="${esc(p.descricao)}" oninput="M.produtos[${i}].descricao=this.value;marca()">
+      <label>Preço (R$)</label><input inputmode="decimal" value="${String(p.preco).replace('.', ',')}" oninput="M.produtos[${i}].preco=this.value;marca()">
+      <label>Grupo no cardápio (ex: Tradicionais)</label><input list="cats" value="${esc(p.categoria || '')}" oninput="M.produtos[${i}].categoria=this.value;marca()">
+      <label>Sabores pra escolher (um por linha). Vazio = já vem pronto, como os Primes.</label><textarea rows="4" oninput="M.produtos[${i}].sabores=this.value.split('\\n');marca()">${esc((p.sabores || []).join('\n'))}</textarea>
+      <div class="lin"><button onclick="mover(${i},-1)">↑ Subir</button><button onclick="mover(${i},1)">↓ Descer</button><button onclick="M.produtos[${i}].ativo=${p.ativo === false};marca();desenhar()">${p.ativo === false ? '👁 Mostrar no site' : '🚫 Esconder (esgotado)'}</button><button onclick="apagarProd(${i})">🗑 Apagar</button></div></div></div>`).join('');
+}
+function mover(i, d) { const j = i + d; if (j < 0 || j >= M.produtos.length) return; [M.produtos[i], M.produtos[j]] = [M.produtos[j], M.produtos[i]]; edAb = new Set(); marca(); desenhar(); }
+function novo() { M.produtos.push({ nome: '', descricao: '', preco: '', foto: '', ativo: true, categoria: '', sabores: [] }); edAb.add(M.produtos.length - 1); marca(); desenhar(); setTimeout(() => scrollTo(0, document.body.scrollHeight), 50); }
+async function apagarProd(i) { if (await confirmar('Apagar este produto do cardápio?', 'Apagar')) { M.produtos.splice(i, 1); edAb = new Set(); marca(); desenhar(); } }
+function foto(i, inp) {
+  const f = inp.files[0]; if (!f) return;
+  const img = new Image(); img.onload = async () => {
+    const c = document.createElement('canvas'), k = Math.min(1, 900 / Math.max(img.width, img.height));
+    c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    try { const r = await api('/api/admin/foto', { method: 'POST', body: JSON.stringify({ dados: c.toDataURL('image/jpeg', .85) }) }); M.produtos[i].foto = r.foto; marca(); desenhar(); }
+    catch (e) { toast(e.message, 'erro'); }
+  }; img.src = URL.createObjectURL(f);
+}
+async function salvarMenu() {
+  try { M = await api('/api/admin/menu', { method: 'PUT', body: JSON.stringify({ taxaEntrega: $('taxa').value, produtos: M.produtos }) }); sujo = false; edAb = new Set(); desenhar(); pintaAberto(); toast('Salvo! Já está no site.'); }
+  catch (e) { toast(e.message, 'erro'); }
+}
+
+/* ---------- LOJA ---------- */
+function pintaAberto() { const s = $('sw'); s.classList.toggle('on', !!M.aberto); $('swTxt').textContent = M.aberto ? 'Loja aberta' : 'Loja fechada'; }
+async function alternar() { try { const r = await api('/api/admin/aberto', { method: 'PUT', body: JSON.stringify({ aberto: !M.aberto }) }); M.aberto = r.aberto; pintaAberto(); toast(M.aberto ? 'Loja aberta! Os clientes já podem pedir.' : 'Loja fechada. O site avisa os clientes.'); } catch (e) { toast(e.message, 'erro'); } }
+async function verWA() {
+  let w; try { w = await api('/api/admin/whatsapp'); } catch (e) { return; }
+  $('aviso').style.display = w.armazenamentoTemporario ? 'block' : 'none';
+  const precisa = w.provedor === 'proprio' && !w.conectado; $('dotLoja').style.display = precisa ? 'grid' : 'none';
+  const wpp = w.provedor !== 'proprio' ? `<div class="lj"><div><b>WhatsApp</b><div class="det">Envio automático pelo serviço configurado (${esc(w.provedor)}).</div></div></div>`
+    : w.conectado ? `<div class="lj"><div><b>💬 WhatsApp conectado ✅</b><div class="det">As mensagens saem do número da loja.</div></div></div>`
+    : w.qr ? `<b>💬 Conecte o WhatsApp da loja</b><div class="det">No celular da loja: WhatsApp → ⋮ → Aparelhos conectados → Conectar aparelho, e leia o código.</div><img src="${w.qr}" alt="QR Code" style="width:240px;display:block;margin:12px auto 0;background:#fff;border-radius:14px;padding:8px">`
+    : '<b>💬 WhatsApp</b><div class="det">Conectando…</div>';
+  const link = location.origin + '/';
+  $('vLoja').innerHTML = `<div class="card">${wpp}</div>
+    <div class="card"><b>🔗 Link do seu cardápio</b><div class="det">Mande esse link pros clientes e coloque na bio do Instagram.</div>
+      <input id="lnk" readonly value="${esc(link)}" style="margin-top:10px"><div class="acoes"><button class="pri" onclick="copiarLink()">Copiar link</button><a class="bt2" href="${esc(link)}" target="_blank" rel="noopener" style="display:grid;place-items:center;padding:0 20px;border-radius:99px;color:var(--txt);text-decoration:none;font-weight:800">Abrir</a></div></div>
+    <div class="card"><b>🛟 Backup</b><div class="det">Baixa um arquivo com seus pedidos e cardápio. Faça de vez em quando.</div><div class="acoes"><button class="bt2" onclick="backup()">⬇️ Baixar backup</button></div></div>
+    <div class="card"><b>👋 Sair</b><div class="det">Desconecta só este aparelho. A senha deixa de ficar salva aqui.</div><div class="acoes"><button class="bt2" onclick="sair()">Sair do painel</button></div></div>`;
+}
+function copiarLink() { const e = $('lnk'); e.select(); (navigator.clipboard && isSecureContext ? navigator.clipboard.writeText(e.value) : Promise.resolve(document.execCommand('copy'))).then(() => toast('Link copiado!')); }
+async function backup() { try { const d = await api('/api/admin/backup'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); a.download = 'backup-acai-prime-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); toast('Backup baixado.'); } catch (e) { toast(e.message, 'erro'); } }
+try { const s = localStorage.getItem('acai_senha'); if (s) { $('senha').value = s; entrar(); } } catch (e) {}
+</script>
+</body></html>
