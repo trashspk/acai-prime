@@ -288,7 +288,7 @@ app.get('/api/pedido/:token', async (req, res) => {
 // Painel do dono
 function auth(req, res, next) {
   const senha = env.ADMIN_SENHA || '';
-  if (senha.length < 10 || senha === SENHA_PADRAO) return res.status(401).json({ erro: 'Defina uma ADMIN_SENHA própria, com pelo menos 10 caracteres, e reinicie o servidor.' });
+  if (senha.length < 6 || senha === SENHA_PADRAO) return res.status(401).json({ erro: 'Defina uma ADMIN_SENHA própria, com pelo menos 6 caracteres, e reinicie o servidor.' });
   const tent = (baldes.get('erro:' + req.ip) || []).filter(t => Date.now() - t < 15 * 60e3);
   if (tent.length >= 10) return res.status(429).json({ erro: 'Muitas tentativas erradas. Aguarde 15 minutos.' });
   const a = Buffer.from(String(req.get('x-senha') || '')), b = Buffer.from(senha);
