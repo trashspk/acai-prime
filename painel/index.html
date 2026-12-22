@@ -12,6 +12,8 @@ body{padding-bottom:96px}
 .login .logo{font-size:34px;margin-bottom:4px}.login p{color:var(--mut);margin:0 0 6px}
 .hd{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#12061fe8;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{font-family:var(--disp);font-weight:800;font-size:21px;letter-spacing:-.02em}.brand b{color:#ffd426}.brand small{display:block;font-family:Figtree,sans-serif;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:-2px}
+#som{background:var(--sup);border:1px solid var(--line);border-radius:99px;color:var(--txt);padding:8px 12px;font-size:14px;white-space:nowrap}
+#som.alerta{background:var(--c0);color:#fff;font-weight:800;animation:pulsa 1.6s infinite}
 .sw{display:flex;align-items:center;gap:10px;background:var(--sup);border:1px solid var(--line);padding:6px 6px 6px 14px;border-radius:99px;color:var(--txt);font-size:13px}
 .sw i{position:relative;width:46px;height:26px;border-radius:99px;background:#3a2a4d;transition:background .25s}
 .sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s}
@@ -80,7 +82,7 @@ main{max-width:720px;margin:0 auto;padding:12px 14px 20px}
 
 <div id="app" style="display:none">
   <header class="hd"><div class="brand">Açaí <b>Prime</b><small>Painel da loja</small></div>
-    <button class="sw" id="sw" onclick="alternar()"><span id="swTxt">…</span><i></i></button></header>
+    <div style="display:flex;gap:8px;align-items:center"><button id="som" onclick="botaoSom()" aria-label="Som de pedido">🔔</button><button class="sw" id="sw" onclick="alternar()"><span id="swTxt">…</span><i></i></button></div></header>
   <main>
     <div class="card avs" id="aviso"><b style="color:#ff9aa8">⚠️ Armazenamento temporário!</b><div class="det" style="color:var(--mut);font-size:13px;margin-top:4px">O servidor não tem disco permanente (DATA_DIR). Pedidos, fotos e a conexão do WhatsApp serão apagados quando ele reiniciar. Veja o LEIA-ME.</div></div>
     <div class="stats" id="stats"></div>
@@ -117,7 +119,7 @@ async function entrar() {
   senha = $('senha').value;
   try {
     await carregar(); try { localStorage.setItem('acai_senha', senha); } catch (e) {}
-    $('login').style.display = 'none'; $('app').style.display = 'block';
+    $('login').style.display = 'none'; $('app').style.display = 'block'; criarAudio(); pintaSom();
     await carregarMenu(); resumo(); verWA();
     if (!iniciado) { iniciado = true; setInterval(carregar, 8000); setInterval(resumo, 20000); setInterval(verWA, 6000); }
   } catch (e) { $('erro').textContent = e.message; }
@@ -129,7 +131,31 @@ function ir(v) {
 }
 
 /* ---------- PEDIDOS ---------- */
-function beep() { try { navigator.vibrate && navigator.vibrate([200, 100, 200]); const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(); o.connect(c.destination); o.frequency.value = 880; o.start(); setTimeout(() => { o.stop(); c.close(); }, 400); } catch (e) {} }
+/* ---------- SOM DE PEDIDO ---------- */
+let audio = null, somLigado = true, telaAcesa = null;
+function criarAudio() { if (!audio) { const A = window.AudioContext || window.webkitAudioContext; if (A) { audio = new A(); audio.onstatechange = pintaSom; } } return audio; }
+const bloqueado = () => !audio || audio.state !== 'running';
+function pintaSom() { const b = $('som'); b.textContent = !somLigado ? '🔕' : bloqueado() ? '🔇 Ativar som' : '🔔'; b.classList.toggle('alerta', somLigado && bloqueado()); }
+async function manterTela() { try { if (navigator.wakeLock && document.visibilityState === 'visible' && (!telaAcesa || telaAcesa.released)) telaAcesa = await navigator.wakeLock.request('screen'); } catch (e) {} }
+async function liberarSom() { try { if (criarAudio()) await audio.resume(); } catch (e) {} manterTela(); pintaSom(); }
+function tocar() {
+  if (!somLigado) return;
+  try { navigator.vibrate && navigator.vibrate([300, 100, 300]); } catch (e) {}
+  if (bloqueado()) return;
+  [0, .5].forEach(ini => [880, 1175, 1568].forEach((f, i) => {
+    const t = audio.currentTime + ini + i * .13, o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'square'; o.frequency.value = f;
+    g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + .12);
+    o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .13);
+  }));
+}
+async function botaoSom() {
+  if (somLigado && !bloqueado()) { somLigado = false; pintaSom(); return toast('Som desligado.'); }
+  somLigado = true; await liberarSom(); tocar(); toast('Som ligado! É esse o toque de pedido novo.');
+}
+['pointerup', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (!e.target.closest || !e.target.closest('#som')) liberarSom(); }));
+document.addEventListener('visibilitychange', manterTela);
+setInterval(() => { if (PEND) tocar(); }, 6000);
 const wa = p => `https://wa.me/${p.telefone}?text=${encodeURIComponent(`Olá, ${p.nome}! Sobre o seu pedido ${p.numero} no Açaí Prime 💜 Acompanhe: ${location.origin}/pedido.html?id=${p.token}`)}`;
 const mapa = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.endereco + ', ' + p.bairro);
 const ago = d => { const m = Math.floor((Date.now() - new Date(d)) / 60000); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h` : new Date(d).toLocaleDateString('pt-BR'); };
@@ -169,7 +195,7 @@ async function carregar() {
   const novos = LISTA.filter(pronto); PEND = novos.length;
   document.title = (PEND ? `(${PEND}) ` : '') + 'Painel – Açaí Prime';
   const d = $('dotPed'); d.textContent = PEND; d.style.display = PEND ? 'grid' : 'none';
-  if (conhecidos && novos.some(p => !conhecidos.has(p.token))) { beep(); toast('Novo pedido chegou! 🔔'); }
+  if (novos.some(p => !conhecidos || !conhecidos.has(p.token))) { tocar(); toast('Novo pedido chegou! 🔔'); }
   conhecidos = new Set(novos.map(p => p.token));
   desenharLista();
 }

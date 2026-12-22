@@ -7,3 +7,6 @@ whatsapp-sessao/
 fotos/*
 !fotos/.gitkeep
 *.log
+certificate.pem
+ca-certificate.crt
+private-key.key

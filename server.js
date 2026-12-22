@@ -11,7 +11,7 @@ app.use('/api/admin/foto', express.json({ limit: '8mb' })); // só a foto do car
 app.use(express.json({ limit: '100kb' }));
 app.disable('x-powered-by');
 app.use((req, res, next) => {
-  res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'SAMEORIGIN' });
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'SAMEORIGIN', 'Strict-Transport-Security': 'max-age=31536000' });
   if (req.path.startsWith('/painel') || req.path.startsWith('/api') || req.path === '/pedido.html') res.set('X-Robots-Tag', 'noindex, nofollow');
   next();
 });
@@ -148,7 +148,7 @@ async function processarFila() {
   }
   enviando = false;
 }
-const TEMPORARIO = !env.DATA_DIR && !!(env.RENDER || env.RAILWAY_ENVIRONMENT || env.NODE_ENV === 'production');
+const TEMPORARIO = !env.DATABASE_URL && !env.DATA_DIR && !!(env.RENDER || env.RAILWAY_ENVIRONMENT || env.NODE_ENV === 'production');
 if (TEMPORARIO) console.warn('ATENÇÃO: DATA_DIR não definido na hospedagem. Pedidos, fotos e a sessão do WhatsApp serão APAGADOS a cada reinício. Crie um disco e defina DATA_DIR.');
 
 function mensagemPedido(p, paraLoja) {
@@ -288,7 +288,7 @@ app.get('/api/pedido/:token', async (req, res) => {
 // Painel do dono
 function auth(req, res, next) {
   const senha = env.ADMIN_SENHA || '';
-  if (!senha || senha === SENHA_PADRAO) return res.status(401).json({ erro: 'Defina uma ADMIN_SENHA própria no .env e reinicie o servidor.' });
+  if (senha.length < 10 || senha === SENHA_PADRAO) return res.status(401).json({ erro: 'Defina uma ADMIN_SENHA própria, com pelo menos 10 caracteres, e reinicie o servidor.' });
   const tent = (baldes.get('erro:' + req.ip) || []).filter(t => Date.now() - t < 15 * 60e3);
   if (tent.length >= 10) return res.status(429).json({ erro: 'Muitas tentativas erradas. Aguarde 15 minutos.' });
   const a = Buffer.from(String(req.get('x-senha') || '')), b = Buffer.from(senha);

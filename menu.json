@@ -1,62 +1,60 @@
 {
   "aberto": true,
-  "taxaEntrega": 4,
+  "taxaEntrega": 5,
+  "sabores": [],
   "produtos": [
     {
       "id": "trad",
+      "categoria": "Tradicionais",
       "nome": "Açaí Prime 500 ml",
       "descricao": "Qualquer sabor sem Nutella. Cremoso e bem gelado.",
       "preco": 23,
       "foto": "",
       "ativo": true,
-      "categoria": "Tradicionais",
       "sabores": [
-        "Tradicional",
-        "Com guaraná",
-        "Com banana",
-        "Com morango",
-        "Com maracujá",
-        "Com leite em pó",
-        "Com leite condensado",
-        "Com paçoca",
-        "Com granola",
-        "Zero açúcar"
+        "Creme ninho",
+        "Creme morango",
+        "Maracujá",
+        "Oreo",
+        "Ovomaltine"
       ]
     },
     {
       "id": "nutella",
+      "categoria": "Com Nutella",
       "nome": "Açaí Prime 500 ml com Nutella",
       "descricao": "Seu sabor preferido com Nutella.",
       "preco": 27,
       "foto": "",
       "ativo": true,
-      "categoria": "Com Nutella",
       "sabores": [
         "Com Nutella",
-        "Nutella + morango",
-        "Nutella + banana"
+        "Nutella + creme ninho",
+        "Nutella + creme morango",
+        "Nutella + maracujá",
+        "Nutella + oreo",
+        "Nutella + ovomaltine"
       ]
     },
     {
       "id": "prime1",
+      "categoria": "Os Primes",
       "nome": "Prime 1",
       "descricao": "Nutella + Creme Ninho + Mousse de maracujá",
       "preco": 27,
       "foto": "/fotos/prime1.jpg",
       "ativo": true,
-      "categoria": "Os Primes",
       "sabores": []
     },
     {
       "id": "prime2",
+      "categoria": "Os Primes",
       "nome": "Prime 2",
       "descricao": "Ovomaltine + Creme Ninho + Nutella",
       "preco": 27,
       "foto": "/fotos/prime2.jpg",
       "ativo": true,
-      "categoria": "Os Primes",
       "sabores": []
     }
-  ],
-  "sabores": []
+  ]
 }
