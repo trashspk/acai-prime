@@ -19,6 +19,16 @@
 .ursoP.andando{animation:anda .4s ease-in-out 4}
 @keyframes anda{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-6px)}}
 .ursoP.parado{animation:bob 2.8s ease-in-out infinite}
+.ursoP.moto{width:124px;margin-left:-62px;animation:vrum .32s ease-in-out infinite}
+@keyframes vrum{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}
+.ursoP.troca{opacity:0;transform:scale(.85)}
+.ursoP{transition:left 1.6s ease,opacity .3s,transform .3s}
+.fumaca{position:absolute;bottom:44px;width:0;height:0;display:none}
+.fumaca.on{display:block}
+.fumaca i{position:absolute;left:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#d9cdea;opacity:0;animation:puff 1.2s linear infinite}
+.fumaca i:nth-child(2){animation-delay:.4s}.fumaca i:nth-child(3){animation-delay:.8s}
+@keyframes puff{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-34px,-10px) scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.ursoP.moto,.fumaca i{animation:none}}
 .qr{display:block;width:220px;height:220px;margin:6px auto 10px;background:#fff;border-radius:14px;padding:8px}
 .copia{display:flex;gap:8px}.copia input{font-size:12px}
 .mini{font-size:12px;color:var(--mut);margin-top:6px}
@@ -52,7 +62,7 @@
     <div class="est" id="est"></div>
     <button class="verpix" id="verPix" style="display:none" onclick="forcarPix=true;tick()">💠 Ver o QR Code do Pix de novo</button>
     <div class="pista" id="pista"><div class="estrada"><div class="feito" id="feito"></div></div>
-      <img src="img/urso.png" class="ursoP parado" id="urso" alt="" style="left:30px"></div>
+      <span class="fumaca" id="fumaca"><i></i><i></i><i></i></span><img src="img/etapa-aguardando.webp" class="ursoP parado" id="urso" alt="" style="left:30px"></div>
   </div>
   <div class="card" id="infoPg" style="display:none"></div>
   <div class="card res"><h2>Resumo</h2><div id="itens"></div>
@@ -67,7 +77,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const $ = id => document.getElementById(id);
 const real = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
 const token = new URLSearchParams(location.search).get('id');
-let ultimo = -1, montado = false, forcarPix = false;
+let ultimo = null, montado = false, forcarPix = false;
 async function jaPaguei() {
   if (forcarPix) { forcarPix = false; return tick(); }
   const b = $('jaPaguei'); b.disabled = true; b.textContent = 'Avisando a loja…'; $('pagErro').textContent = '';
@@ -103,11 +113,19 @@ async function carregar() {
   const pct = p.status / (p.etapas.length - 1);
   $('feito').style.width = (pct * 100) + '%';
   p.etapas.forEach((_, i) => { $('pt' + i).classList.toggle('ok', i <= p.status); $('rt' + i).classList.toggle('ok', i <= p.status); });
-  const u = $('urso');
-  if (p.status !== ultimo) {
+  const u = $('urso'), fu = $('fumaca');
+  const figs = p.retirada ? ['aguardando', 'aceito', 'pronto', 'retirar', 'aceito'] : ['aguardando', 'aceito', 'pronto', 'saiu', 'entregue'];
+  const est = p.cancelado ? -1 : p.status;
+  if (est !== ultimo) {
+    const fig = est < 0 ? 'aguardando' : figs[est] || 'aceito', moto = fig === 'saiu';
+    const base = moto ? 'ursoP moto' : 'ursoP parado';
+    const trocar = () => { u.src = 'img/etapa-' + fig + '.webp'; u.className = base; };
     u.style.left = `calc(30px + (100% - 60px) * ${pct})`;
-    if (ultimo >= 0) { u.className = 'ursoP andando'; setTimeout(() => u.className = 'ursoP parado', 1650); }
-    ultimo = p.status;
+    fu.style.left = `calc(30px + (100% - 60px) * ${pct} - 58px)`;
+    fu.classList.toggle('on', moto);
+    if (ultimo === null) trocar();
+    else { u.className = 'ursoP troca'; setTimeout(trocar, 300); }
+    ultimo = est;
   }
   if (p.pagamento === 'Pix') { $('qr').src = p.pixQr; $('codigo').value = p.pixCodigo; $('pixValor').textContent = real(p.total); }
   const info = $('infoPg');
